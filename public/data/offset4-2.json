@@ -1,0 +1,1 @@
+{"id": "offset4-2", "mode": "offset", "pitch": 4, "speed": 2, "res": 2, "steps": 14400, "samples": 676, "cells": 1548288, "duration": 0.144, "dp": 28.796667, "rise": 81.826462, "out": 31.324575, "massErr": 0.010078814, "energyErr": -0.00040948798, "drift": 0.0031085014, "vmax": 7.1483057, "tiMax": 0.5028875470161438, "tiMean": 0.11598508, "cgResidual": 2.4379764e-06}

@@ -1,0 +1,1 @@
+{"id": "pin6-2", "mode": "pin", "pitch": 6, "speed": 2, "res": 2, "steps": 14400, "samples": 676, "cells": 1548288, "duration": 0.144, "dp": 50.321779, "rise": 112.51407, "out": 31.405251, "massErr": 0.017704298, "energyErr": -5.7186911e-06, "drift": 0.0085493265, "vmax": 8.4007953, "tiMax": 0.98830246925354, "tiMean": 0.32052952, "cgResidual": 2.9156289e-06}

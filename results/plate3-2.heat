@@ -1,0 +1,8 @@
+heat 0 CG 264 rise 32.0219 outlet 9.1316 solid 30.4965 out 29.0480 W
+heat 1 CG 288 rise 68.4617 outlet 27.3190 solid 93.5575 out 86.9026 W
+heat 2 CG 272 rise 71.2855 outlet 30.3209 solid 99.3393 out 96.4517 W
+heat 3 CG 216 rise 71.5503 outlet 30.7661 solid 99.9418 out 97.8679 W
+heat 4 CG 192 rise 71.5668 outlet 30.9230 solid 99.9928 out 98.3670 W
+heat 5 CG 128 rise 71.5679 outlet 31.0317 solid 99.9979 out 98.7128 W
+residual Q 0.000003, energy error -0.5139 %
+done 12.48s

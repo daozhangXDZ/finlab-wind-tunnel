@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="FinLab 电脑散热片数值实验。固定体积流量，比较七种几何与三种精细网格候选，附原始算例汇总。">
+<title>@@title@@ · FinLab</title>
+<link rel="icon" href="data:,">
+<style>@@style@@</style>
+</head>
+<body>
+<header>
+ <div class="header-in">
+ <a class="brand" href="#top" aria-label="FinLab 返回顶部"><svg viewBox="0 0 40 36" width="30" fill="currentColor"><path d="M10 2H40L35 10H5ZM4 14H33L28 22H0ZM5 26H23L18 34H0Z"/></svg>FinLab</a>
+ <span class="series">数值实验 · 研究报告</span>
+ <a class="download" download="finlab-cases.csv" href="data:text/csv;charset=utf-8;base64,@@csv@@"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>算例数据</a>
+ <button id="print"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg>打印</button>
+ </div><div id="readline"></div>
+</header>
+<main id="top">
+ <aside>
+   <details open><summary>目录</summary><nav>@@toc@@</nav></details>
+   <div class="aside-note">模拟研究 · 2026.12<br>所有图表和数据均已内嵌<br>点击图像可放大</div>
+ </aside>
+ <article>
+   <div class="mast">
+     <div class="eyebrow"><b></b> THERMAL ENGINEERING <i></i> 01</div>
+     <h1>@@title@@</h1>
+     <p>@@subtitle@@</p>
+     <div class="meta">@@meta@@</div>
+   </div>
+   @@article@@
+   <footer>FinLab　/　热流体数值实验　 · 　2026.12　<a href="#top">返回顶部 ↑</a></footer>
+ </article>
+</main>
+<dialog id="media"><form method="dialog"><button aria-label="关闭大图">关闭 ×</button></form><div id="imageView"></div><p></p></dialog>
+<script>@@script@@</script>
+</body>
+</html>

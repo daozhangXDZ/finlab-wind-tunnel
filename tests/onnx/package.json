@@ -1,0 +1,10 @@
+{
+  "name": "finlab-onnx-adapter-check",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node smoke.mjs" },
+  "devDependencies": {
+    "onnx-proto": "8.0.1",
+    "onnxruntime-web": "1.31.1"
+  }
+}

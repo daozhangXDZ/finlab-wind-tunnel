@@ -1,0 +1,29 @@
+duct cpu 1.1846976552073178
+duct gpu 1.1846746655922251
+fine {"type":"progress","stage":"flow","step":1600,"steps":28800,"velocity":1.998203632400291}
+fine {"type":"progress","stage":"flow","step":3200,"steps":28800,"velocity":2.0018374084435133}
+fine {"type":"progress","stage":"flow","step":4800,"steps":28800,"velocity":2.000342245875287}
+fine {"type":"progress","stage":"flow","step":6400,"steps":28800,"velocity":2.0027380291864754}
+fine {"type":"progress","stage":"flow","step":8000,"steps":28800,"velocity":1.997212009100132}
+fine {"type":"progress","stage":"flow","step":9600,"steps":28800,"velocity":1.998408256876919}
+fine {"type":"progress","stage":"flow","step":11200,"steps":28800,"velocity":2.004429993919679}
+fine {"type":"progress","stage":"flow","step":12800,"steps":28800,"velocity":1.9968561291186657}
+fine {"type":"progress","stage":"flow","step":14400,"steps":28800,"velocity":2.000530890664267}
+fine {"type":"progress","stage":"flow","step":16000,"steps":28800,"velocity":2.000563525100498}
+fine {"type":"progress","stage":"flow","step":17600,"steps":28800,"velocity":2.0002622053947645}
+fine {"type":"progress","stage":"flow","step":19200,"steps":28800,"velocity":1.9990444633120916}
+fine {"type":"progress","stage":"flow","step":20800,"steps":28800,"velocity":2.000301806343814}
+fine {"type":"progress","stage":"flow","step":22400,"steps":28800,"velocity":2.0004025962250864}
+fine {"type":"progress","stage":"flow","step":24000,"steps":28800,"velocity":1.9993505346053326}
+fine {"type":"progress","stage":"flow","step":25600,"steps":28800,"velocity":2.000174796266217}
+fine {"type":"progress","stage":"flow","step":27200,"steps":28800,"velocity":2.0000812882993233}
+fine {"type":"progress","stage":"flow","step":28800,"steps":28800,"velocity":1.9999400482910967}
+fine {"type":"progress","stage":"heat","step":0}
+fine {"type":"progress","stage":"heat","step":1,"rise":27.06181041251826}
+fine {"type":"progress","stage":"heat","step":2,"rise":57.188950566585184}
+fine {"type":"progress","stage":"heat","step":3,"rise":84.93751383347713}
+fine {"type":"progress","stage":"heat","step":4,"rise":89.00990078629975}
+fine {"type":"progress","stage":"heat","step":5,"rise":89.57791216155873}
+fine {"type":"progress","stage":"heat","step":6,"rise":89.64388660079362}
+fine {"type":"progress","stage":"heat","step":7,"rise":89.64654500051685}
+plate4-2x 681.480299999997 { pressurePct: 0.0833448944312476, peakDelta65: -0.00480869966404498 }

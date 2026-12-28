@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "id": "offset4-1.7",
+    "mode": "offset",
+    "pitch": 4,
+    "speed": 1.7,
+    "res": 2,
+    "cells": 1548288,
+    "steps": 14400,
+    "samples": 676,
+    "dp": 20.50611224708136,
+    "rise": 88.16128792176936,
+    "out": 36.85055406038665,
+    "massErr": 0.010025795216458189,
+    "energyErr": -0.0003217967677991984,
+    "drift": 0.0008258011421009258,
+    "vmax": 6.019610787964163,
+    "tiMax": 0.4861948490142822,
+    "tiMean": 0.10555942816789449,
+    "cgResidual": 0.0000026052683605048777,
+    "duration": 0.16941176470588235,
+    "backend": "gpu",
+    "seconds": 97.72469999999554
+  },
+  "requests": [
+    "/web/",
+    "/web/style.css",
+    "/web/app.js",
+    "/web/cases.json",
+    "/web/tunnel.glb",
+    "/web/data/plate4-2.bin",
+    "/web/solver-worker.js",
+    "/web/finlab.wasm",
+    "/web/solver-worker.js",
+    "/web/finlab.wasm",
+    "/web/data/plate4-2.bin",
+    "/web/data/plate4-2.bin"
+  ],
+  "issues": []
+}

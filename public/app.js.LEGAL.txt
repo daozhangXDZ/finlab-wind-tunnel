@@ -1,0 +1,51 @@
+Bundled license information:
+
+lucide/dist/esm/createElement.js:
+lucide/dist/esm/defaultAttributes.js:
+lucide/dist/esm/icons/activity.js:
+lucide/dist/esm/icons/blend.js:
+lucide/dist/esm/icons/book-open.js:
+lucide/dist/esm/icons/box.js:
+lucide/dist/esm/icons/camera.js:
+lucide/dist/esm/icons/chart-no-axes-column.js:
+lucide/dist/esm/icons/chevron-down.js:
+lucide/dist/esm/icons/chevron-right.js:
+lucide/dist/esm/icons/cpu.js:
+lucide/dist/esm/icons/download.js:
+lucide/dist/esm/icons/eye.js:
+lucide/dist/esm/icons/focus.js:
+lucide/dist/esm/icons/gauge.js:
+lucide/dist/esm/icons/grid-2x2.js:
+lucide/dist/esm/icons/info.js:
+lucide/dist/esm/icons/layers.js:
+lucide/dist/esm/icons/maximize.js:
+lucide/dist/esm/icons/minus.js:
+lucide/dist/esm/icons/mouse.js:
+lucide/dist/esm/icons/move-right.js:
+lucide/dist/esm/icons/pause.js:
+lucide/dist/esm/icons/play.js:
+lucide/dist/esm/icons/plus.js:
+lucide/dist/esm/icons/rotate-ccw.js:
+lucide/dist/esm/icons/scan-line.js:
+lucide/dist/esm/icons/sliders-horizontal.js:
+lucide/dist/esm/icons/thermometer.js:
+lucide/dist/esm/icons/trophy.js:
+lucide/dist/esm/icons/waves.js:
+lucide/dist/esm/icons/wind.js:
+lucide/dist/esm/icons/x.js:
+lucide/dist/esm/lucide.js:
+  /**
+   * @license lucide v0.468.0 - ISC
+   *
+   * This source code is licensed under the ISC license.
+   * See the LICENSE file in the root directory of this source tree.
+   */
+
+three/build/three.core.js:
+three/build/three.webgpu.js:
+three/build/three.tsl.js:
+  /**
+   * @license
+   * Copyright 2010-2026 Three.js Authors
+   * SPDX-License-Identifier: MIT
+   */

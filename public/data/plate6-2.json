@@ -1,0 +1,1 @@
+{"id": "plate6-2", "mode": "plate", "pitch": 6, "speed": 2, "res": 2, "steps": 14400, "samples": 676, "cells": 1548288, "duration": 0.144, "dp": 6.9375449, "rise": 128.52568, "out": 31.160251, "massErr": 0.0037623853, "energyErr": -0.0012395455, "drift": 0.01188247, "vmax": 4.457152, "tiMax": 0.35267508029937744, "tiMean": 0.10275159, "cgResidual": 1.9925476e-06}

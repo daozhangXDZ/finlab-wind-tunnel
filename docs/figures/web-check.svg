@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-labelledby="title">
+<title id="title">同网格复算，浏览器与 Metal 的压降和最高铝温绝对差异</title>
+<rect width="1080" height="560" fill="#0c1826" rx="18"/>
+<g font-family="system-ui,'PingFang SC',sans-serif" fill="#edf6fa" font-size="17">
+<text x="36" y="48" font-size="25" font-weight="650">同一网格的两次独立求解</text>
+<text x="1040" y="48" text-anchor="end" fill="#8eaac5">0.5 mm　·　65 W　·　25 °C</text>
+<path d="M36 69H1044" stroke="#284056"/>
+<text x="36" y="113" fill="#acc2d4">布局 / 净距</text>
+<text x="398" y="111" font-size="18" fill="#64ead6" text-anchor="middle">压降相对差的绝对值　%</text>
+<text x="837" y="111" font-size="18" fill="#ffc488" text-anchor="middle">最高铝温绝对差　°C</text>
+<text x="257" y="152" text-anchor="middle" fill="#9db7d0">1 m/s</text>
+<text x="36" y="195">直板　2 mm</text>
+<rect x="191" y="169" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.703"/>
+        <text x="257" y="195" text-anchor="middle" font-family="ui-monospace,monospace">0.385</text>
+<text x="36" y="241">直板　3 mm</text>
+<rect x="191" y="215" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.097"/>
+        <text x="257" y="241" text-anchor="middle" font-family="ui-monospace,monospace">0.004</text>
+<text x="36" y="287">直板　5 mm</text>
+<rect x="191" y="261" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.091"/>
+        <text x="257" y="287" text-anchor="middle" font-family="ui-monospace,monospace">0.001</text>
+<text x="36" y="333">直板　7 mm</text>
+<rect x="191" y="307" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.093"/>
+        <text x="257" y="333" text-anchor="middle" font-family="ui-monospace,monospace">0.002</text>
+<text x="36" y="379">错列　3 mm</text>
+<rect x="191" y="353" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.227"/>
+        <text x="257" y="379" text-anchor="middle" font-family="ui-monospace,monospace">0.086</text>
+<text x="36" y="425">错列　5 mm</text>
+<rect x="191" y="399" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.090"/>
+        <text x="257" y="425" text-anchor="middle" font-family="ui-monospace,monospace">&lt;0.001</text>
+<text x="36" y="471">方针　3 mm</text>
+<rect x="191" y="445" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.850"/>
+        <text x="257" y="471" text-anchor="middle" font-family="ui-monospace,monospace">0.478</text>
+<text x="397" y="152" text-anchor="middle" fill="#9db7d0">2 m/s</text>
+<rect x="331" y="169" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.253"/>
+        <text x="397" y="195" text-anchor="middle" font-family="ui-monospace,monospace">0.102</text>
+<rect x="331" y="215" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.726"/>
+        <text x="397" y="241" text-anchor="middle" font-family="ui-monospace,monospace">0.400</text>
+<rect x="331" y="261" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.125"/>
+        <text x="397" y="287" text-anchor="middle" font-family="ui-monospace,monospace">0.022</text>
+<rect x="331" y="307" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.108"/>
+        <text x="397" y="333" text-anchor="middle" font-family="ui-monospace,monospace">0.011</text>
+<rect x="331" y="353" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.247"/>
+        <text x="397" y="379" text-anchor="middle" font-family="ui-monospace,monospace">0.099</text>
+<rect x="331" y="399" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.090"/>
+        <text x="397" y="425" text-anchor="middle" font-family="ui-monospace,monospace">&lt;0.001</text>
+<rect x="331" y="445" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.160"/>
+        <text x="397" y="471" text-anchor="middle" font-family="ui-monospace,monospace">0.044</text>
+<text x="537" y="152" text-anchor="middle" fill="#9db7d0">3 m/s</text>
+<rect x="471" y="169" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.311"/>
+        <text x="537" y="195" text-anchor="middle" font-family="ui-monospace,monospace">0.139</text>
+<rect x="471" y="215" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.702"/>
+        <text x="537" y="241" text-anchor="middle" font-family="ui-monospace,monospace">0.384</text>
+<rect x="471" y="261" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.146"/>
+        <text x="537" y="287" text-anchor="middle" font-family="ui-monospace,monospace">0.035</text>
+<rect x="471" y="307" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.130"/>
+        <text x="537" y="333" text-anchor="middle" font-family="ui-monospace,monospace">0.025</text>
+<rect x="471" y="353" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.276"/>
+        <text x="537" y="379" text-anchor="middle" font-family="ui-monospace,monospace">0.117</text>
+<rect x="471" y="399" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.091"/>
+        <text x="537" y="425" text-anchor="middle" font-family="ui-monospace,monospace">&lt;0.001</text>
+<rect x="471" y="445" width="132" height="39" rx="5" fill="#008c83" fill-opacity="0.485"/>
+        <text x="537" y="471" text-anchor="middle" font-family="ui-monospace,monospace">0.248</text>
+<text x="695" y="152" text-anchor="middle" fill="#9db7d0">1 m/s</text>
+<rect x="629" y="169" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.172"/>
+        <text x="695" y="195" text-anchor="middle" font-family="ui-monospace,monospace">0.011</text>
+<rect x="629" y="215" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.111"/>
+        <text x="695" y="241" text-anchor="middle" font-family="ui-monospace,monospace">0.003</text>
+<rect x="629" y="261" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.090"/>
+        <text x="695" y="287" text-anchor="middle" font-family="ui-monospace,monospace">&lt;0.001</text>
+<rect x="629" y="307" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.090"/>
+        <text x="695" y="333" text-anchor="middle" font-family="ui-monospace,monospace">&lt;0.001</text>
+<rect x="629" y="353" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.215"/>
+        <text x="695" y="379" text-anchor="middle" font-family="ui-monospace,monospace">0.016</text>
+<rect x="629" y="399" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.090"/>
+        <text x="695" y="425" text-anchor="middle" font-family="ui-monospace,monospace">&lt;0.001</text>
+<rect x="629" y="445" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.850"/>
+        <text x="695" y="471" text-anchor="middle" font-family="ui-monospace,monospace">0.100</text>
+<text x="835" y="152" text-anchor="middle" fill="#9db7d0">2 m/s</text>
+<rect x="769" y="169" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.188"/>
+        <text x="835" y="195" text-anchor="middle" font-family="ui-monospace,monospace">0.013</text>
+<rect x="769" y="215" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.101"/>
+        <text x="835" y="241" text-anchor="middle" font-family="ui-monospace,monospace">0.001</text>
+<rect x="769" y="261" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.094"/>
+        <text x="835" y="287" text-anchor="middle" font-family="ui-monospace,monospace">0.001</text>
+<rect x="769" y="307" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.171"/>
+        <text x="835" y="333" text-anchor="middle" font-family="ui-monospace,monospace">0.011</text>
+<rect x="769" y="353" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.161"/>
+        <text x="835" y="379" text-anchor="middle" font-family="ui-monospace,monospace">0.009</text>
+<rect x="769" y="399" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.090"/>
+        <text x="835" y="425" text-anchor="middle" font-family="ui-monospace,monospace">&lt;0.001</text>
+<rect x="769" y="445" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.136"/>
+        <text x="835" y="471" text-anchor="middle" font-family="ui-monospace,monospace">0.006</text>
+<text x="975" y="152" text-anchor="middle" fill="#9db7d0">3 m/s</text>
+<rect x="909" y="169" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.367"/>
+        <text x="975" y="195" text-anchor="middle" font-family="ui-monospace,monospace">0.037</text>
+<rect x="909" y="215" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.155"/>
+        <text x="975" y="241" text-anchor="middle" font-family="ui-monospace,monospace">0.009</text>
+<rect x="909" y="261" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.206"/>
+        <text x="975" y="287" text-anchor="middle" font-family="ui-monospace,monospace">0.015</text>
+<rect x="909" y="307" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.198"/>
+        <text x="975" y="333" text-anchor="middle" font-family="ui-monospace,monospace">0.014</text>
+<rect x="909" y="353" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.123"/>
+        <text x="975" y="379" text-anchor="middle" font-family="ui-monospace,monospace">0.004</text>
+<rect x="909" y="399" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.092"/>
+        <text x="975" y="425" text-anchor="middle" font-family="ui-monospace,monospace">&lt;0.001</text>
+<rect x="909" y="445" width="132" height="39" rx="5" fill="#ad652d" fill-opacity="0.104"/>
+        <text x="975" y="471" text-anchor="middle" font-family="ui-monospace,monospace">0.002</text>
+<text x="36" y="527" fill="#a0b6ca" font-size="16">各指标分开着色，颜色越亮表示两次计算差异越大。参考值取自相同风速的 Metal 场。</text></g></svg>

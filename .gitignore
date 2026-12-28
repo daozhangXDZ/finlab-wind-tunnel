@@ -1,0 +1,14 @@
+node_modules/
+results/*.raw
+results/duct
+sim/finlab
+.DS_Store
+*.blend1
+*.partial
+
+# Local experiments and machine-specific output
+results/development/
+results/blender.log
+.env
+.env.*
+!.env.example

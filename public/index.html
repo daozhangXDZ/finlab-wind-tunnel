@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FinLab · 散热风洞实验室</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+ <div class="wordmark"><svg viewBox="0 0 40 36" width="39" fill="currentColor"><path d="M10 2H40L35 10H5ZM4 14H33L28 22H0ZM5 26H23L18 34H0Z"/></svg>FinLab</div>
+ <div class="appname">散热风洞实验室</div>
+ <div class="grow"></div>
+ <span id="gpu" class="status">初始化</span><div class="divider"></div>
+ <button id="run" disabled><i data-i="cpu"></i><span id="runLabel">浏览器求解</span></button>
+ <button id="help" title="实验说明" aria-label="实验说明"><i data-i="book"></i><span>实验说明</span></button>
+ <button id="export" class="primary" title="导出数据" aria-label="导出数据"><i data-i="download"></i><span>导出数据</span></button>
+</header>
+<main>
+ <div class="left">
+  <section id="stage">
+   <div id="scene"></div>
+   <div id="modes" class="glass tabs">
+    <button data-mode="speed" class="sel"><i data-i="wind"></i>风速场</button>
+    <button data-mode="heat"><i data-i="temp"></i>温度场</button>
+    <button data-mode="ti"><i data-i="wave"></i>湍流强度</button>
+    <button data-mode="pressure"><i data-i="gauge"></i>静压场</button>
+   </div>
+   <div class="tools glass">
+     <button id="resetView" title="恢复三维视角"><i data-i="box"></i></button>
+     <button id="zoomIn" title="放大"><i data-i="plus"></i></button>
+     <button id="zoomOut" title="缩小"><i data-i="minus"></i></button>
+     <hr>
+     <button id="profile" title="沿程曲线与旁通流量"><i data-i="pulse"></i></button>
+     <button id="snap" title="保存场景 PNG"><i data-i="camera"></i></button>
+     <button id="full" title="放大视窗"><i data-i="full"></i></button>
+   </div>
+   <div class="viewpick">
+    <label class="glass"><i data-i="eye"></i><select id="views" aria-label="观察视角"><option value="iso">三维视角</option><option value="top">俯视</option><option value="side">侧视</option><option value="end">出口正视</option><option value="channel">鳍片特写</option><option value="inside">流道内部</option></select><i data-i="chev"></i></label>
+   </div>
+   <div id="legend"><div class="legend-title"><span id="lname"></span><span id="lunit"></span></div><div id="ramp"></div><div id="ticks"></div></div>
+   <div id="axes"><canvas width="152" height="140"></canvas></div>
+   <div class="hint" id="hint"><i data-i="mouse"></i>拖动旋转 · 滚轮缩放 · 点击测温</div>
+   <div id="dock" class="glass">
+     <button id="play" title="暂停流线"><i data-i="pause"></i></button>
+     <label><select id="rate" aria-label="动画速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="2">2.0×</option></select><i data-i="chev"></i></label>
+     <div class="divider"></div>
+     <button id="streams" class="active"><i data-i="stream"></i>流线</button>
+     <button id="arrows" class="active"><i data-i="dir"></i>风向</button>
+     <button id="xray"><i data-i="ghost"></i>透视</button>
+     <button id="slice"><i data-i="slice"></i>剖面</button>
+     <button id="focus"><i data-i="expand"></i>流道</button>
+   </div>
+   <div id="planes" class="glass" hidden>
+     <label><select id="axis" aria-label="剖面方向"><option value="y">水平 Y</option><option value="z">纵向 Z</option><option value="x">横向 X</option></select><i data-i="chev"></i></label>
+     <input id="cut" type="range" aria-label="剖面位置" min=".25" max="27.75" value="12.25" step=".5"><output id="pos"></output>
+   </div>
+   <div id="turb" class="glass" hidden>
+    <label><input type="checkbox" id="isoOn" checked>等值面</label>
+    <input type="range" id="isoLevel" min="1" max="80" step="1" value="20" aria-label="湍流强度等值面"><output id="threshold"></output>
+   </div>
+   <div id="marker" hidden></div>
+   <div id="probe" class="glass" hidden></div>
+   <div id="loading"><span></span><strong>正在加载三维流场</strong></div>
+  </section>
+  <section id="compare">
+    <div class="row"><h2><i data-i="chart"></i>布局对比</h2><div id="best"></div><button id="switchGrid"></button><div class="grow"></div>
+    <label class="limit">压降上限 <span><input id="budget" aria-label="压降上限 Pa" type="number" min="0" max="500" step="1" value="30"> Pa</span></label></div>
+    <div id="cards"></div>
+  </section>
+ </div>
+ <aside>
+  <section class="metrics">
+   <div class="row"><h2><i data-i="pulse"></i>实验读数</h2><span class="grow"></span><button class="tag" id="quality" title="网格、误差与加密复算"><i data-i="grid"></i><span id="res">0.5 mm</span><i data-i="right"></i></button></div>
+   <div class="readings">
+    <div><span>最高温度</span><strong class="warm" id="peak">—</strong> °C</div>
+    <div><span>风洞压降</span><strong class="blue" id="dp">—</strong> Pa</div>
+    <div><span>热阻</span><strong id="rth">—</strong> K/W</div>
+    <div><span>出口混合温度</span><strong id="out">—</strong> °C</div>
+   </div>
+  </section>
+  <section class="geometry">
+   <div class="row"><h2><i data-i="layers"></i>散热片布局</h2><span class="grow"></span><button id="reset" title="重置实验"><i data-i="reset"></i>重置</button></div>
+   <div id="types"></div>
+   <div class="row space"><span id="gapLabel">净间距</span><span class="grow"></span><span class="subtle">mm</span></div>
+   <div class="options" id="gaps"></div>
+   <div id="dimensions"></div>
+  </section>
+  <section class="settings">
+   <h2><i data-i="controls"></i>风洞参数</h2>
+   <div class="row space"><span>来流速度</span><span class="grow"></span><span class="subtle">m/s</span></div>
+   <div id="speeds" class="options"><button data-v="1">1</button><button data-v="2" class="sel">2</button><button data-v="3">3</button></div>
+   <label class="slider"><span>热源功率</span><output id="powerTxt"></output><input type="range" id="power" min="20" max="120" value="65"></label>
+   <label class="slider"><span>进风温度</span><output id="ambientTxt"></output><input type="range" id="ambient" min="15" max="40" value="25"></label>
+   <div class="row frame"><span>速度采样</span><div class="options" id="frames"><button data-v="0" class="sel">时均</button><button data-v="1">瞬时</button></div></div>
+  </section>
+  <button id="bypass" title="查看沿程曲线与流量分配"><i data-i="pulse"></i><span id="bypassTxt"></span><i data-i="right"></i></button>
+  <button id="details"><span id="cells"></span><i data-i="info"></i></button>
+ </aside>
+</main>
+<dialog><div class="row"><h2 id="dtitle"></h2><span class="grow"></span><button id="close" title="关闭"><i data-i="x"></i></button></div><article></article></dialog>
+<div id="toast" hidden></div>
+<script src="./app.js" type="module"></script>
+</body>
+</html>

@@ -1,14 +1,17 @@
+import {editor} from './editor.js';
+import {editorView} from './editor-view.js';
 import {selectSink} from './selector.js';
 import {computePanel,localFields,engine} from './compute.js';
 import {examples} from './model.js';
-import {createElement,Cpu,BookOpen,Download,Wind,Thermometer,Activity,Waves,Gauge,Box,Plus,Minus,Camera,Maximize,Eye,ChevronDown,Mouse,Pause,Play,MoveRight,Layers,ScanLine,ScanSearch,ChartNoAxesColumn,Grid2X2,ChevronRight,Layers3,RotateCcw,SlidersHorizontal,Info,X,Trophy,Waypoints,Blend,Focus} from 'lucide';
+import {ArrowLeft,Undo2,Redo2,FolderOpen,PencilRuler,createElement,Cpu,BookOpen,Download,Wind,Thermometer,Activity,Waves,Gauge,Box,Plus,Minus,Camera,Maximize,Eye,ChevronDown,Mouse,Pause,Play,MoveRight,Layers,ScanLine,ScanSearch,ChartNoAxesColumn,Grid2X2,ChevronRight,Layers3,RotateCcw,SlidersHorizontal,Info,X,Trophy,Waypoints,Blend,Focus} from 'lucide';
 import {Vector3} from 'three/webgpu';
 import {Field,TYPES,fields,CASES,bounds} from './field.js';
 import {initScene} from './scene.js';
 import {profile,plotProfile} from './profile.js';
-const icons={cpu:Cpu,book:BookOpen,download:Download,wind:Wind,temp:Thermometer,wave:Waves,gauge:Gauge,box:Box,plus:Plus,minus:Minus,camera:Camera,full:Maximize,eye:Eye,chev:ChevronDown,mouse:Mouse,pause:Pause,play:Play,stream:Wind,dir:MoveRight,ghost:Blend,slice:ScanLine,expand:Focus,chart:ChartNoAxesColumn,pulse:Activity,grid:Grid2X2,right:ChevronRight,layers:Layers3,reset:RotateCcw,controls:SlidersHorizontal,info:Info,x:X,cup:Trophy};
+const icons={back:ArrowLeft,undo:Undo2,redo:Redo2,open:FolderOpen,design:PencilRuler,cpu:Cpu,book:BookOpen,download:Download,wind:Wind,temp:Thermometer,wave:Waves,gauge:Gauge,box:Box,plus:Plus,minus:Minus,camera:Camera,full:Maximize,eye:Eye,chev:ChevronDown,mouse:Mouse,pause:Pause,play:Play,stream:Wind,dir:MoveRight,ghost:Blend,slice:ScanLine,expand:Focus,chart:ChartNoAxesColumn,pulse:Activity,grid:Grid2X2,right:ChevronRight,layers:Layers3,reset:RotateCcw,controls:SlidersHorizontal,info:Info,x:X,cup:Trophy};
 const $=id=>document.getElementById(id),all=s=>document.querySelectorAll(s);
 function icon(id){let el=createElement(icons[id]);el.classList.add('lucide');return el}
+$('studio').innerHTML=editorView;
 all('[data-i]').forEach(n=>n.replaceWith(icon(n.dataset.i)));
 const $dialog=document.querySelector('dialog'),article=document.querySelector('article');
 const fmt=(x,n=1)=>x.toFixed(n),pct=x=>fmt(x*100,2)+'%',txt=(id,v)=>$(id).textContent=v;
@@ -178,7 +181,7 @@ async function choose(layout,speed=state.speed,fine=state.fine&&(!!current?.back
     if($('views').value==='inside')sim.view('inside');
     document.body.dataset.case=c.id;
     document.body.dataset.source=c.backend?'browser':'metal';
-    $('run').disabled=false;
+    $('design').disabled=$('run').disabled=false;
  }catch(err){console.error(err);toast('流场加载失败，请刷新重试')}
  finally{if(ticket===pending)$('loading').hidden=true}
 }
@@ -235,6 +238,7 @@ $('focus').onclick=()=>{if(state.slice){state.slice=false;sliceView(false);contr
 $('zoomIn').onclick=()=>sim.zoom(.76);$('zoomOut').onclick=()=>sim.zoom(1.3);
 $('full').onclick=()=>{$('stage').classList.toggle('max')};
 window.addEventListener('keydown',e=>{
+ if(!$('studio').hidden)return;
  if(e.key==='Escape')$('stage').classList.remove('max');
  if(e.code==='Space'&&!$dialog.open&&e.target===document.body){e.preventDefault();$('play').click()}
 });
@@ -356,7 +360,14 @@ function axes(){
 (async()=>{
  try{
     const [,scene]=await Promise.all([getCases(),initScene($('scene'),showProbe)]);
-    sim=scene;txt('gpu',sim.renderer.backend.isWebGPUBackend?'WebGPU':'WebGL 2');axes();
+    sim=scene;
+    const openDesign=editor(sim);
+    $('design').onclick=()=>{
+      if(openCompute.busy()){toast('请先完成或取消浏览器求解');return}
+      if(!current||!$('loading').hidden)return;
+      openDesign(state,+$('budget').value);
+    };
+    txt('gpu',sim.renderer.backend.isWebGPUBackend?'WebGPU':'WebGL 2');axes();
     const fromUrl=api.map[new URLSearchParams(location.search).get('case')];
     if(fromUrl?.mode&&available(fromUrl))await choose(fromUrl.mode+fromUrl.pitch,fromUrl.speed,fromUrl.res===4);
     else {await choose('plate4',2);if(fromUrl?.mode)openCompute(fromUrl)}

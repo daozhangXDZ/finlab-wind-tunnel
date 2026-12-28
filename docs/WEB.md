@@ -13,6 +13,10 @@
 - **保存和返回**　结果按布局、风速和网格保留最近七组，同一组合再次完成时覆盖旧版本。浏览器求解面板列出本页记录。「重置」或「返回参考库」切回资料库。关页前通过「导出数据」分别保存场的 JSON 和 BIN，两者需配对。下载的场用于离线分析，页面暂未提供导入操作。
 - **低配置设备**　可以只读参考场。没有可用的 WebGPU 时可手选单线程 CPU 做标准网格求解，耗时较长。内存不足时应缩小网格规模或关闭其他任务。加密模式仅开放 WebGPU，单个分布函数缓冲区需容纳 941,359,104 字节。满足缓冲区上限的设备仍可能受可用内存限制。
 
+## 手工编辑与反向对比
+
+[设计台](EDITOR.md)直接使用已打包的 Wasm、Worker 与三维渲染器。设计台采用 0.5 mm 网格。输入设计经验证后，按每片五个半毫米整数写入 `design_buffer()`，再调用 `init_design(count, speed)`。CPU 和 GPU 均读取同一份掩码。每次修改几何或速度都会终止未完成的旧任务，避免异步结果覆盖新设计。两个候选依次复算，比较只使用同网格、同风速、同设备路径的结果。
+
 ## 静态托管
 
 交付的目录已包含编译产物。[FinLab-Web.zip](../FinLab-Web.zip) 解压后根目录直接包含 index.html。把选定目录的**内容**放在站点根目录或子目录，使用 HTTPS，或在本机用 HTTP 回环地址。页面按相对路径访问模块、Worker、Wasm、GLB、清单与场数据。模块以 JavaScript MIME 类型返回，Wasm 推荐 `application/wasm`。不要将缺失文件重写成 HTML。浏览器约束见 [WorkerNavigator.gpu](https://developer.mozilla.org/en-US/docs/Web/API/WorkerNavigator/gpu)。
@@ -124,6 +128,8 @@ try {
 | `npm run test:solver -- --all` | 全部 21 个标准网格工况 |
 | `npm run test:solver -- --fine` | 直板 3 mm 净距、2 m/s 的加密工况 |
 | `npm test` | 选型范围、模型接口异常处理、留出指标、参考库全部 24 个场 |
+| `npm run test:design` | 对照两档 Wasm 掩码、七种模板和自定义高度 |
+| `npm run test:editor` | Chrome 编辑、双目标反向比较、两次真实 WebGPU 求解和结果切换 |
 | `npm run test:selector` | 运行本地服务后，检查不同窗口宽度、临界预算、降速、下载和复算入口 |
 | `npm ci --prefix models --ignore-scripts`，随后 `npm test --prefix models` | 用隔离依赖在真实 Chrome 中运行 [拟合模型推理检查](../models/smoke.mjs) |
 

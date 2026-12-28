@@ -19,7 +19,9 @@
     "train": "node models/fit.mjs",
     "evaluate": "node models/evaluate.mjs",
     "collect": "node models/collect.mjs",
-    "test:selector": "node tests/selector.mjs"
+    "test:selector": "node tests/selector.mjs",
+    "test:design": "node tests/design.mjs",
+    "test:editor": "node tests/editor.mjs"
   },
   "dependencies": {
     "lucide": "^0.468.0",

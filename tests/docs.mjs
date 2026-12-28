@@ -9,7 +9,7 @@ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'finlab-docs-'));
 console.log('Preview directory',tmp);
 const results={cases:24,links:0,files:[],errors:[],sizes:[]};
 const source=f=>fs.readFileSync(f,'utf8');
-for(let file of ['AGENTS.md','README.md','RESULTS.md','docs/DEVELOPMENT.md','docs/NUMERICS.md','docs/WEB.md','docs/MODEL.md','docs/paper.md']){
+for(let file of ['AGENTS.md','README.md','RESULTS.md','docs/DEVELOPMENT.md','docs/NUMERICS.md','docs/WEB.md','docs/MODEL.md','docs/EDITOR.md','docs/paper.md']){
  const md=source(file);
  marked.walkTokens(marked.lexer(md),token=>{
     if(!['image','link'].includes(token.type)||/^https?:/.test(token.href))return;
@@ -40,7 +40,7 @@ try{
  await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(img=>img.decode()))});
  const snap=name=>p.screenshot({path:path.join(tmp,name+'.png')});
  await snap('desktop');
- assert.equal(await p.locator('figure').count(),8);
+ assert.equal(await p.locator('figure').count(),9);
  assert.equal(await p.locator('table').count(),6);
  assert.equal(await p.locator('article .caption').count(),6);
  assert.equal(await p.locator('article .file').count(),4);

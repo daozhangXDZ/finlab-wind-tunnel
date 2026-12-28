@@ -1,4 +1,5 @@
 import * as T from 'three/webgpu';
+import {previewPaths} from './design.js';
 import {isoField} from './isofield.js';
 import {attribute, uniform, vec4, vec3, float, cameraProjectionMatrix, modelViewMatrix, positionGeometry, viewport, smoothstep, abs, fract, mix, max, dot} from 'three/tsl';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -129,6 +130,27 @@ function setSolidColors(group){
    o.material.color.set(0xaec4d9);
  });
 }
+function customGroup(fins,selected=-1){
+ const g=new T.Group();
+ g.userData.custom=true;
+ function box(name,x,y,z,l,h,w){
+   const m=new T.Mesh(new T.BoxGeometry(l,h,w),new T.MeshStandardMaterial());
+   m.position.set(x,y,z);m.name=name;g.add(m);return m;
+ }
+ box('Base',0,-2,0,64,4,48);
+ fins.forEach(({x,z,l,w,h},i)=>{
+   const m=box('Fin'+i,x+l/2-32,h/2,z+w/2-24,l,h,w);
+   m.userData.fin=i;
+ });
+ setSolidColors(g);
+ if(selected>=0){
+   const m=g.children[selected+1];
+   m.material.color.set(0x28fbea);m.material.emissive.set(0x086b68);
+   const edges=new T.LineSegments(new T.EdgesGeometry(m.geometry),new T.LineBasicMaterial({color:0x83fff3}));
+   m.add(edges);
+ }
+ return g;
+}
 function heatGroup(group,field){
  const hot=new T.Group(),lut=palette('heat');
  group.updateMatrixWorld(true);
@@ -208,7 +230,8 @@ export async function initScene(host,onProbe){
  let iso=null,threshold=.23,isoOn=true;
  let group,heat,stream,field,plane,mode='speed',focus=false,slice=false,axis='y',cut=12.25,xray=false,show=true,run=true,rate=1;
  let clock=uniform(0),arrow=uniform(1),weight=uniform(1);
- const size=()=>{let w=host.clientWidth||1,h=host.clientHeight||1;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};
+ let editorHome=false;
+ const size=()=>{let w=host.clientWidth||1,h=host.clientHeight||1;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();if(editorHome)view('design',true)};
  size();new ResizeObserver(size).observe(host);
  const original=new Map();
  for(const g of model.children){original.set(g.name,g);setSolidColors(g)}
@@ -249,13 +272,52 @@ export async function initScene(host,onProbe){
  function load(f){
    field=f;threshold=Math.max(.02,Math.round(field.info.tiMax*55)/100);
    if(iso){remove(iso);iso=null}
-   if(group)group.removeFromParent();
+   if(group){if(group.userData.custom)remove(group);else group.removeFromParent()}
    if(heat){remove(heat);heat=null}
-   group=original.get(f.info.mode+f.info.pitch);clip.add(group);rebuild();
+   group=f.info.mode==='custom'?customGroup(f.info.fins):original.get(f.info.mode+f.info.pitch);clip.add(group);rebuild();
  }
- let target=null;
+ let target=null,saved=null,draft=null,onSelect=null;
+ // Temporarily lend the existing renderer and orbit controls to the editor.
+ function enterDesign(pick){
+   saved={field,mode,slice,focus,threshold,isoOn,xray,show,run,rate,axis,cut,arrow:arrow.value,
+     pos:camera.position.clone(),aim:controls.target.clone()};
+   onSelect=pick;
+   target=null;mode='speed';slice=focus=xray=false;isoOn=show=run=true;rate=arrow.value=1;
+   view('design',true);
+ }
+ function clearDraft(){
+   if(draft){remove(draft);draft=null}
+ }
+ function preview(fins,selected,data,speed){
+   clearDraft();
+   clip.visible=false;stream.visible=false;
+   if(plane)plane.visible=false;
+   if(iso)iso.visible=false;
+   draft=new T.Group();scene.add(draft);
+   draft.add(customGroup(fins,selected));
+   const flow=flowMesh(previewPaths(data,speed),clock,arrow,weight);
+   flow.recolor('speed',{vmax:Math.max(speed*2,speed/data.free)});
+   draft.add(flow);
+ }
+ function inspect(f,display,sectionAt){
+   clearDraft();clip.visible=true;
+   mode=display;slice=sectionAt!=null;axis='y';cut=sectionAt??12.25;
+   if(field!==f)load(f);else refresh();
+ }
+ function leaveDesign(){
+   clearDraft();clip.visible=true;onSelect=null;target=null;editorHome=false;
+   ({mode,slice,focus,isoOn,xray,show,run,rate,axis,cut}=saved);
+   arrow.value=saved.arrow;
+   camera.position.copy(saved.pos);controls.target.copy(saved.aim);controls.update();
+   load(saved.field);
+   threshold=saved.threshold;contours(true);
+   saved=null;
+ }
+
  function view(name,immediate=false){
+   editorHome=name==='design';
    let d=Math.max(155,251/camera.aspect),dir=V(-.84,.75,1),aim=V(-4,5,0);
+   if(name==='design'){dir.set(-.75,.85,1.1);aim.set(0,10,0);d=Math.max(125,166/camera.aspect)}
    if(name==='top'){dir.set(0,1,.003);aim.set(6,9,0);d=Math.max(120,274/camera.aspect)}
    if(name==='side'){dir.set(0,.001,1);if(slice)aim.z=cut;d=Math.max(110,272/camera.aspect)}
    if(name==='end'){dir.set(1,.001,0);aim.set(slice?cut:24,12,0);d=Math.max(90,101/camera.aspect)}
@@ -267,7 +329,7 @@ export async function initScene(host,onProbe){
    if(immediate){camera.position.copy(target.pos);controls.target.copy(aim);target=null;controls.update()}
  }
  view('iso',true);
- controls.addEventListener('start',()=>target=null);
+ controls.addEventListener('start',()=>{target=null;editorHome=false});
  let start;
  const canvas=renderer.domElement;
  canvas.addEventListener('pointerdown',e=>start=[e.clientX,e.clientY]);
@@ -275,6 +337,13 @@ export async function initScene(host,onProbe){
     if(!field||!start||Math.hypot(start[0]-e.clientX,start[1]-e.clientY)>4)return;
     let r=canvas.getBoundingClientRect(),mouse=new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height);
     let ray=new T.Raycaster();ray.setFromCamera(mouse,camera);
+    if(onSelect){
+      if(draft){
+        const selected=ray.intersectObject(draft.children[0],true).find(hit=>hit.object.isMesh)?.object.userData.fin;
+        if(selected!==undefined)onSelect(selected);
+      }
+      return;
+    }
     let hit=ray.intersectObject(plane||group,true)[0];
     if(hit){
       let p=hit.point;
@@ -292,7 +361,7 @@ export async function initScene(host,onProbe){
     last=ms;controls.update();
     renderer.render(scene,camera);
  });
- return {renderer,camera,load,view,refresh,
+ return {renderer,camera,load,view,refresh,enterDesign,preview,inspect,leaveDesign,
    mode(m){mode=m;refresh()},
    contour(enabled,t){isoOn=enabled;const changed=t!==threshold;threshold=t;contours(changed)},
    zoom(f){target=null;let delta=camera.position.clone().sub(controls.target);camera.position.copy(controls.target).add(delta.multiplyScalar(f));controls.update()},

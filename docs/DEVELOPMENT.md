@@ -22,6 +22,7 @@
 |---|---|---|
 | 几何 | [blender/tunnel.py](../blender/tunnel.py)、[sim/core.hpp](../sim/core.hpp) | 前者生成展示模型，后者定义计算掩码 |
 | 浏览器求解 | [Rust](../sim/rust/src/)、[WGSL](../sim/rust/flow.wgsl)、[Worker](../sim/rust/worker.js)、[面板](../src/compute.js) | 求解、GPU 调度和本页结果管理。见 [Web 求解指南](WEB.md) |
+| 鳍片设计台 | [几何与导入](EDITOR.md)、[界面](../src/editor.js)、[反向比较](../src/inverse.js) | 临时几何、撤销栈、两案顺序求解、取消、结果切换 |
 | 快速选型 | [训练和复算](MODEL.md)、[公式](../src/surrogate.js)、[窗口](../src/selector.js) | 标准网格固定分组拟合、限压预选和独立评估 |
 | 模型 | [model.js](../src/model.js) | 特征顺序、目标、版本化样本和可注入的 ONNX 会话 |
 | 原生流动 | [metal.mm](../sim/metal.mm)、[flow.metal](../sim/flow.metal) | 主机调度、恒流控制、GPU 碰撞迁移及采样 |
@@ -55,6 +56,8 @@ npm start
 
 <a id="geometry"></a>
 ## 3　添加一种鳍片布局
+
+只需要试验一组自定义矩形片时，用 [设计台](EDITOR.md) 即可。它经独立的 Wasm 接口生成掩码，不会增加新的标准标签或覆盖 Metal 数据。以下步骤用于扩展固定参考库。
 
 1. **固定几何含义。** 先给出底板边界、节距、厚度、段长与边缘截断规则。格心位于 `(i + 0.5) Δx`，世界坐标原点在底板顶面中心。保持两档网格下固体体积一致。
 2. **同步几何。** 在 `sim/core.hpp` 与 `sim/rust/src/lib.rs` 的 Grid、`src/field.js` 的 Field.solid 和 `blender/tunnel.py` 同时表达布局。脚本把网页坐标 (x, y, z) 映射到 Blender (x, −z, y)。导出后根组名应等于布局名加节距，如 `offset4`。
@@ -99,6 +102,7 @@ printf '%s\n' "$work"
 | 场文件完整性 | `npm test` | 逐组读场，检查几何、速度、通量、热量和流线。重写 [comparison.csv](../results/comparison.csv)，末行列出算例数及最大热量偏差 |
 | 空管流动 | `sh tests/duct.sh` | 重建测试内核，查看 [duct.log](../results/duct.log) 中三条 DUCT 记录，与解析梯度对照。脚本会打印误差，不自动判定收敛 |
 | 网页主路径 | 服务运行后 `node tests/browser.mjs` | [browser.json](../results/browser.json) 记录浏览器、所有标准算例、交互、下载和窗口宽度。默认 4178，脚本也读取 URL 环境变量 |
+| 自定义试件 | `npm run test:design` 和本地服务运行后的 `npm run test:editor` | 两档掩码、导出、交互、两案求解和取消。将 [示例记录](../results/editor-case.json) 导入 Blender 后复核鳍片体积为 18,491.625 mm³ |
 | 精细场筛选 | `node tests/fine.mjs` | [fine.json](../results/fine.json) 记录三组精细场和读数，脚本还断言 15、9 Pa 选择。固定使用 4178 |
 | 论文 | `npm run paper` 后 `npm run check:docs` | 生成本地网页与配图，再验证文件、链接、无网络加载、阈值选择、下载和窄屏 |
 

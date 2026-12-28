@@ -8,6 +8,7 @@
 | 改 Rust、WGSL、Worker 或静态部署 | [Web 求解指南](docs/WEB.md) | 运行 `npm run build:web`、`npm run test:rust`、`npm run test:wasm`、`npm run test:web`。数值改动按指南复算相应网格 |
 | 改散热片选型或拟合公式 | [拟合和验证](docs/MODEL.md) | 保持 1.5 和 2.5 m/s 工况独立。训练只读 21 组原始标准网格摘要。执行训练、评估、Web 构建、ONNX 测试和 `npm run test:selector`。更新误差图表与模型适用范围 |
 | 改模型输入、导出标签或 ONNX 接口 | [模型约定](docs/WEB.md#model) | 同步字段版本、样本和 `tests/model.mjs`，通过浏览器 ONNX 测试 |
+| 改自定义鳍片设计或反向对比 | [编辑器约定](docs/EDITOR.md) | 同步 `src/design.js`、Rust 掩码、探针和 Blender 导入。运行 `npm run test:design`、`npm run test:editor`。手绘件独立复算，禁止冒用最近样板的预测或场数据 |
 | 改鳍片形状、坐标或添加布局 | [几何对齐](docs/DEVELOPMENT.md#geometry) | 同步数值掩码、Blender、前端采样与可选算例。用剖面、固体体积和固体零速度核对同一试件 |
 | 改流动、换热、场文件或读数 | [数值与数据约定](docs/NUMERICS.md) | 在隔离目录复算受影响的算例。流动变更还要跑直管基准。用 `npm test` 核对所交付的场和汇总 |
 | 改论文、图表或实验结论 | [论文构建](docs/DEVELOPMENT.md#paper) | 修改 `docs/paper.md` 正文或 `docs/tools/`，运行 `npm run paper` 和 `npm run check:docs`，检查离线 HTML 和图表依据 |

@@ -128,5 +128,6 @@ export function computePanel({dialog,close,label,onResult,toast}){
       if(job)fail(e.message);else toast('无法启动求解线程，请通过本地服务或 HTTPS 打开')
     }
   }
+  open.busy=()=>!!job;
   return open;
 }

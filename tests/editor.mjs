@@ -1,0 +1,76 @@
+import {chromium} from 'playwright-core';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {inverse} from '../src/inverse.js';
+import {template} from '../src/design.js';
+const c={power:65,ambient:25,speed:2,limit:30,target:85};
+assert.equal(inverse(c).best.mode,'plate');
+assert.equal(inverse({...c,target:40}).status,'hot');
+assert.equal(inverse({...c,limit:0}).status,'over');
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--ignore-gpu-blocklist']});
+const issues=[];
+try{
+ const p=await browser.newPage({viewport:{width:1440,height:930}});
+ p.setDefaultTimeout(8000);
+ p.on('pageerror',e=>{issues.push(e.message);console.log(e.message.slice(0,250))});
+ p.on('console',msg=>{if(msg.type()==='error'){console.log(msg.text().slice(0,220));issues.push(msg.text().slice(0,180))}});
+ const click=s=>p.click(s),num=async(id,n)=>{await p.fill('#'+id,''+n);await p.press('#'+id,'Enter')};
+ const shot=async name=>{await p.waitForTimeout(500);await p.screenshot({path:'results/qa/editor-'+name+'.png'})};
+ const save=async()=>{const [file]=await Promise.all([p.waitForEvent('download'),click('#edSave')]);return JSON.parse(fs.readFileSync(await file.path()))};
+ await p.goto(process.env.URL||'http://127.0.0.1:4178/');
+ await p.waitForSelector('body[data-case="plate4-2"]');
+ await click('#design');await shot('start');
+ assert.equal(await p.locator('#edMap [data-piece]').count(),12);
+ await p.locator('#edStage canvas').click({position:{x:590,y:320}});
+ assert.notEqual(await p.inputValue('#pieceZ'),'1.5');
+ await click('[data-template=plate4]');await click('#edNext');await num('pieceH',18.5);await num('pieceL',57.5);await num('pieceX',3);await num('pieceW',1.5);
+ const design=await save();
+ assert.deepEqual(design.fins[1],{x:3,z:5.5,l:57.5,w:1.5,h:18.5});
+ if(!process.argv.includes('--quick')){
+   await click('#edPair');
+   console.log('Checking paired solve');
+   await p.locator('#edProgress').waitFor({state:'hidden',timeout:280000});
+   console.log(await p.innerText('#edReading'));
+   const payload=await save();
+   assert(payload.computed.custom&&payload.computed.reference);
+   assert.deepEqual(payload.computed.custom.fins,design.fins);
+   assert.equal(payload.computed.custom.finCells,18491.625*8);
+   assert.equal(payload.computed.reference.mode,'plate');
+   assert.equal(payload.computed.reference.pitch,4);
+   assert.equal(payload.computed.custom.speed,payload.computed.reference.speed);
+   fs.writeFileSync('results/qa/editor-case.json',JSON.stringify(payload,null,2)+'\n');
+   await shot('pair');
+   await click('[data-result=other]');await click('[data-result=mine]');
+   await click('[data-display=ti]');await click('[data-display=pressure]');await click('[data-display=speed]');
+   await click('#edSection');await p.fill('#edCut','8.25');await shot('section');await click('#edSection');
+   await click('[data-display=preview]');await click('#editTab');
+ }
+ await click('#edSplit');assert.equal(await p.locator('#edMap [data-piece]').count(),13);
+ assert(await p.isDisabled('[data-display=heat]'));
+ await click('#edUndo');assert.deepEqual((await save()).fins,design.fins);
+ await click('#edRedo');await click('#edRemove');await click('#edAdd');
+ await p.setInputFiles('#edFile',{name:'design.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(design))});
+ await p.waitForTimeout(180);assert.deepEqual((await save()).fins,design.fins);
+ const rect=await p.locator('#edMap [data-piece="1"]').boundingBox();
+ const x=rect.x+rect.width/2,y=rect.y+rect.height/2;
+ await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+rect.width/30,y,{steps:5});await p.mouse.up();
+ assert((await save()).fins[1].x>3);
+ await click('[data-template=offset4]');assert.deepEqual((await save()).fins,template('offset4'));
+ await click('[data-template=plate4]');await p.fill('#edCount','14');assert.equal((await save()).fins.length,14);
+ await click('#inverseTab');await num('edLimit',0);assert.match(await p.innerText('#edPick'),/全部超压/);
+ await num('edLimit',30);await click('#edLoadBest');assert.deepEqual((await save()).fins,template('plate4'));
+ await p.check('#edAuto');await p.fill('#edHeight','20');await p.waitForSelector('#edStop');await click('#edStop');
+ assert(await p.isHidden('#edProgress'));assert(await p.isDisabled('[data-display=heat]'));
+ for(const width of [1280,960,768,390,350,320]){
+   await p.setViewportSize({width,height:840});
+   await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+   const overflow=await p.evaluate(()=>['#studio','.edSide','.edTools','.edHead','.edFields','#edStage','.edRun'].filter(q=>{const e=document.querySelector(q);return e.scrollWidth>e.clientWidth+1}));
+   assert.deepEqual(overflow,[],width+': '+overflow);
+   if(width===390)await shot('mobile');
+ }
+ await click('#backToLab');await p.waitForSelector('#stage #scene canvas');
+ assert.equal(await p.getAttribute('body','data-case'),'plate4-2');
+ await click('#design');await p.keyboard.press('Escape');assert(await p.isHidden('#studio'));
+ assert.deepEqual(issues,[]);
+ console.log('Editor checks passed');
+}finally{await browser.close()}

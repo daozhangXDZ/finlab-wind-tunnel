@@ -1,3 +1,4 @@
+import {designData} from './design.js';
 // World coordinates (mm) coincide with Blender's exported Y-up geometry.
 // Cell i = x + nx*(y + ny*z), with the base in a second slab below y=0.
 export const TYPES={plate:'直板鳍片',offset:'错列鳍片',pin:'方针阵列'};
@@ -31,13 +32,16 @@ export const value=(v,mode)=>mode==='speed'?v[6]:mode==='heat'?v[3]:mode==='ti'?
 export class Field{
  constructor(info,buf){
    this.info=info; this.buf=new Int16Array(buf);this.r=info.res;
+   if(info.mode==='custom')this.heights=designData(info.fins).heights;
    const r=this.r;this.X=144*r;this.Y=28*r;this.L=this.X*this.Y;
    if(this.buf.length!==info.cells*9+144*48*4*r**3)throw Error('算例数据长度异常');
    this.frame=0;this.sample=new Float64Array(8);
  }
  solid(x,y,z){
-   if(x< -32||x>=32||y>=24||z< -24||z>=24)return false;
+   if(x< -32||x>=32||y>=28||z< -24||z>=24)return false;
    if(y<0)return true;
+   if(this.heights)return 2*y<this.heights[Math.floor(2*(x+32))*96+Math.floor(2*(z+24))];
+   if(y>=24)return false;
    let {mode,pitch:p}=this.info;
    let X=x+32,Z=z+24;
    if(mode==='pin')return Math.abs(X%8-4)<1.5&&Math.abs(Z%p-p/2)<1.5;

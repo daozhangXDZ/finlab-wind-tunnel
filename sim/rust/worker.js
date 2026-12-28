@@ -1,3 +1,4 @@
+import {setupCustom,checkDesign} from '../../src/design.js';
 import shader from './flow.wgsl';
 
 function specialize(wasm){
@@ -100,13 +101,15 @@ async function gpuFlow(w,n,notify){
   }finally{device.destroy()}
 }
 
-async function solve({mode,pitch,speed,backend='gpu',res:resolution=2}){
+async function solve({mode,pitch,speed,fins,backend='gpu',res:resolution=2}){
   const started=performance.now();
   if(![2,4].includes(resolution)||(resolution===4&&backend!=='gpu'))throw Error('加密网格需要 WebGPU');
   const res=await fetch(new URL(resolution===4?'finlab-fine.wasm':'finlab.wasm',self.location.href));
   if(!res.ok)throw Error('无法加载 finlab.wasm');
   const {instance:{exports:w}}=await WebAssembly.instantiate(await res.arrayBuffer());
-  const n=w.init(['plate','offset','pin','duct'].indexOf(mode),pitch,speed);
+  const custom=mode==='custom';
+  if(custom)fins=checkDesign(fins);
+  const n=custom?setupCustom(w,fins,speed):w.init(['plate','offset','pin','duct'].indexOf(mode),pitch,speed);
   if(!n||w.step_count()!==7200*resolution||!['gpu','cpu'].includes(backend))throw Error('无效的算例参数');
   const steps=w.step_count(),samples=(steps-w.sample_start())/8;
   const notify=(step,velocity)=>{
@@ -135,8 +138,21 @@ async function solve({mode,pitch,speed,backend='gpu',res:resolution=2}){
   const size=w.pack();
   if(!size)throw Error('场值超出 int16 可表示的范围');
   const data=w.memory.buffer.slice(w.buffer(7),w.buffer(7)+size);
-  const meta={id:mode+pitch+'-'+speed+(resolution===4?'x':''),mode,pitch,speed,res:resolution,cells:n,steps,samples,dp,rise,out,massErr,
+  const meta={id:(custom?'custom-'+crypto.randomUUID():mode+pitch)+'-'+speed+(resolution===4?'x':''),mode,...(custom?{fins}:{pitch}),speed,res:resolution,cells:n,steps,samples,dp,rise,out,massErr,
     energyErr,drift,vmax,tiMax,tiMean,cgResidual,duration,backend,seconds:(performance.now()-started)/1000};
+  if(custom){
+    const mask=new Uint32Array(w.memory.buffer,w.buffer(0),n),packed=new Int16Array(data);
+    let cells=0;
+    for(let i=0;i<n;i++)if(mask[i]){
+      const k=i*9;
+      if(packed[k]||packed[k+1]||packed[k+2]||packed[k+4]||packed[k+5]||packed[k+6])
+        throw Error('固体内部出现非零速度');
+      cells++;
+    }
+    const volume=fins.reduce((v,f)=>v+f.l*f.w*f.h,0);
+    if(cells!==volume*resolution**3)throw Error('鳍片体积与求解网格不一致');
+    meta.finCells=cells;
+  }
   self.postMessage({type:'result',meta,data},[data]);
 }
 self.onmessage=({data})=>solve(data).catch(e=>self.postMessage({type:'error',message:e.message}));

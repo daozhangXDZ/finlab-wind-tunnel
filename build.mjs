@@ -10,10 +10,11 @@ const save=(name,data)=>writeFileSync(name,JSON.stringify(data,null,2)+'\n');
 save('public/cases.json',{cases});
 save('public/features.json',examples(cases));
 copyFileSync('src/model.js','public/model.js');
+for(const f of ['fins.json','fins.onnx'])copyFileSync('models/'+f,'public/'+f);
 if(process.argv.includes('--web')){
   mkdirSync('web/data',{recursive:true});
   const included=['plate4-2'];
-  for(const file of ['index.html','style.css','model.js','app.js','app.js.LEGAL.txt','tunnel.glb','finlab.wasm','finlab-fine.wasm','solver-worker.js'])
+  for(const file of ['index.html','style.css','model.js','fins.json','fins.onnx','app.js','app.js.LEGAL.txt','tunnel.glb','finlab.wasm','finlab-fine.wasm','solver-worker.js'])
     copyFileSync('public/'+file,'web/'+file);
   for(const id of included)for(const ext of ['json','bin']){
     const f='data/'+id+'.'+ext;

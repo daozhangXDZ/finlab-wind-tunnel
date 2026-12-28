@@ -1,0 +1,122 @@
+{
+  "power": 65,
+  "ambient": 25,
+  "speeds": [
+    1.5,
+    2.5
+  ],
+  "samples": 14,
+  "fit": {
+    "maeC": 0.365557,
+    "maxC": 2.036897,
+    "mapePaPercent": 0.824342,
+    "maxPaPercent": 4.783806
+  },
+  "linear": {
+    "maeC": 2.590491,
+    "maxC": 5.069226,
+    "mapePaPercent": 8.383859,
+    "maxPaPercent": 13.166323
+  },
+  "correct": 10,
+  "violations": 0,
+  "linearCorrect": 10,
+  "picks": [
+    {
+      "speed": 1.5,
+      "limit": 5,
+      "actual": "plate6",
+      "fit": "plate6",
+      "linear": "plate6",
+      "violation": false
+    },
+    {
+      "speed": 1.5,
+      "limit": 9,
+      "actual": "offset6",
+      "fit": "offset6",
+      "linear": "offset6",
+      "violation": false
+    },
+    {
+      "speed": 1.5,
+      "limit": 15,
+      "actual": "plate4",
+      "fit": "plate4",
+      "linear": "plate4",
+      "violation": false
+    },
+    {
+      "speed": 1.5,
+      "limit": 30,
+      "actual": "offset4",
+      "fit": "offset4",
+      "linear": "offset4",
+      "violation": false
+    },
+    {
+      "speed": 1.5,
+      "limit": 60,
+      "actual": "plate3",
+      "fit": "plate3",
+      "linear": "plate3",
+      "violation": false
+    },
+    {
+      "speed": 2.5,
+      "limit": 5,
+      "actual": null,
+      "fit": null,
+      "linear": null,
+      "violation": false
+    },
+    {
+      "speed": 2.5,
+      "limit": 9,
+      "actual": "plate8",
+      "fit": "plate8",
+      "linear": "plate8",
+      "violation": false
+    },
+    {
+      "speed": 2.5,
+      "limit": 15,
+      "actual": "plate6",
+      "fit": "plate6",
+      "linear": "plate6",
+      "violation": false
+    },
+    {
+      "speed": 2.5,
+      "limit": 30,
+      "actual": "offset6",
+      "fit": "offset6",
+      "linear": "offset6",
+      "violation": false
+    },
+    {
+      "speed": 2.5,
+      "limit": 60,
+      "actual": "offset4",
+      "fit": "offset4",
+      "linear": "offset4",
+      "violation": false
+    }
+  ],
+  "sweep": [
+    {
+      "speed": 1.5,
+      "count": 601,
+      "mismatches": 13,
+      "violations": 10,
+      "linearMismatches": 109
+    },
+    {
+      "speed": 2.5,
+      "count": 601,
+      "mismatches": 4,
+      "violations": 4,
+      "linearMismatches": 46
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import {chromium} from 'playwright-core';
 import {strict as assert} from 'node:assert';
 import fs from 'node:fs';
+fs.mkdirSync('results/qa',{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--ignore-gpu-blocklist']});
 const p=await browser.newPage({viewport:{width:1440,height:900}});
 const report={errors:[],cases:[]};
@@ -16,13 +17,13 @@ try{
     assert.equal(peak,(25+.65*c.rise).toFixed(1));assert.equal(dp,c.dp.toFixed(1));
     report.cases.push({id:c.id,peak,dp});
     if(key==='plate3'){
-       await p.screenshot({path:'results/fine.png'});
+       await p.screenshot({path:'results/qa/fine.png'});
        await p.locator('#budget').fill('15');assert.match(await p.locator('#best').innerText(),/错列/);
        await p.locator('#budget').fill('9');assert.match(await p.locator('#best').innerText(),/直板 3/);
        await p.locator('#budget').fill('30');
     }
  }
  await p.click('[data-mode=heat]');await p.click('#slice');await p.waitForTimeout(820);
- await p.screenshot({path:'results/fine-heat.png'});
+ await p.screenshot({path:'results/qa/fine-heat.png'});
  assert.deepEqual(report.errors,[]);console.log(report);
-}finally{await browser.close();fs.writeFileSync('results/fine.json',JSON.stringify(report,null,2))}
+}finally{await browser.close();fs.writeFileSync('results/qa/fine.json',JSON.stringify(report,null,2))}

@@ -89,12 +89,12 @@ npm start
 
 输入保留物理单位。定物性下，热阻采用 100 W 温升除以 100，预测后可用进风温度加功率乘热阻换算峰温。其他尺寸和材料固定。改变结构、物性、边界或归一化时需升级版本。样本的 `source` 与 `checks` 便于按来源和数值质量筛选，建议按几何或工况留出验证集，避免同工况跨后端泄漏。
 
-已有符合约定的权重时，可以在自己的模块中注入 [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) 的 [InferenceSession](https://onnxruntime.ai/docs/api/js/interfaces/InferenceSession.html)。例如将运行时与 Wasm 配套文件置于本地 `ort/`，再加载如下代码。
+静态包内含 [散热片模型](MODEL.md)和拟合系数。可以在自己的模块中注入 [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html) 的 [InferenceSession](https://onnxruntime.ai/docs/api/js/interfaces/InferenceSession.html)。例如将运行时与 Wasm 配套文件置于本地 `ort/`，再加载如下代码。
 
 ```js
 import * as ort from './ort/ort.wasm.min.mjs';
 import {predict} from './model.js';
-const session = await ort.InferenceSession.create('./model.onnx', {
+const session = await ort.InferenceSession.create('./fins.onnx', {
   executionProviders: ['wasm']
 });
 try {
@@ -107,7 +107,7 @@ try {
 }
 ```
 
-当前交付不带训练好的模型。部署包包含适配模块，默认不会加载推理运行时。返回值带 `source: 'prediction'`，独立于模拟结果。实际浏览器集成测试在内存中生成 Gather 图，验证特征顺序、张量类型、维度与会话调用。该图无训练参数，不评估预测准确性。
+网页直接计算与 ONNX 等价的公式，默认无需加载运行时。返回值带 `source: 'prediction'`，独立于模拟结果。仅接受七种已知布局、1 至 3 m/s 和 0.5 mm 网格。域外输入由适配器拒绝。实测 Chrome 在 147 个有效输入点上通过了 ONNX 与网页公式的一致性检查。独立的数值复算误差见[模型验证](MODEL.md)。
 
 <a id="verify"></a>
 ## 复现检查
@@ -123,8 +123,9 @@ try {
 | `npm run test:solver` | Wasm CPU 与 WebGPU 直管、5 个代表工况的浏览器与 Metal 对比 |
 | `npm run test:solver -- --all` | 全部 21 个标准网格工况 |
 | `npm run test:solver -- --fine` | 直板 3 mm 净距、2 m/s 的加密工况 |
-| `npm test` | 模型接口异常处理、参考库全部 24 个场 |
-| `npm ci --prefix tests/onnx --ignore-scripts`，随后 `npm test --prefix tests/onnx` | 用隔离依赖在真实 Chrome 中运行 [ONNX 接口检查](../tests/onnx/smoke.mjs) |
+| `npm test` | 选型范围、模型接口异常处理、留出指标、参考库全部 24 个场 |
+| `npm run test:selector` | 运行本地服务后，检查不同窗口宽度、临界预算、降速、下载和复算入口 |
+| `npm ci --prefix models --ignore-scripts`，随后 `npm test --prefix models` | 用隔离依赖在真实 Chrome 中运行 [拟合模型推理检查](../models/smoke.mjs) |
 
 直管在 0.5 mm 下的解析压降梯度为 1.137259 Pa/m，参考 Metal 为 1.184673 Pa/m，Wasm CPU 为 1.184698 Pa/m，Wasm 配合 WebGPU 为 1.184675 Pa/m。误差约 4.17%。0.25 mm 的 Rust CPU 与 Metal 约为 1.14883 Pa/m，误差降至约 1.02%。这些检查只覆盖直管，不能替代鳍片实测。
 

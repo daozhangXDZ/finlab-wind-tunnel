@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-28T09:42:21.385Z",
+  "date": "2026-12-28T10:49:29.867Z",
   "chrome": "159.0.8154.113",
   "issues": [],
   "loads": [
@@ -34,7 +34,7 @@
     "plate4-2"
   ],
   "checks": [
-    "WebGPU rAF 59.9",
+    "WebGPU rAF 60.0",
     "orbit controls, playback, interior and metal probe",
     "3 cut orientations, 4 scalar fields, TI threshold, mean and instantaneous velocity",
     "pressure filter, thermal scaling, profile to cut, 3 CSV and PNG downloads",
@@ -43,5 +43,5 @@
     "responsive widths"
   ],
   "backend": "WebGPU",
-  "fps": 59.90016638935108
+  "fps": 60.0382661475365
 }

@@ -2,9 +2,22 @@
 
 **风扇能提供的压差有限时，散热片应该排多密？** 在同一风道里切换直板、错列短片和方针，沿着气流看热量从铝底板传到哪里。
 
-[打开三维实验](http://127.0.0.1:4178/)　·　[Web 部署包 ZIP](FinLab-Web.zip)　·　[离线图文论文](docs/paper.html)　·　[Markdown 论文](docs/paper.md)　·　[下载算例表](results/comparison.csv)　·　[开发指南](docs/DEVELOPMENT.md)　·　[Web 求解与 ONNX](docs/WEB.md)
+[打开三维实验](http://127.0.0.1:4178/)　·　[Web 部署包 ZIP](FinLab-Web.zip)　·　[离线图文论文](docs/paper.html)　·　[Markdown 论文](docs/paper.md)　·　[下载算例表](results/comparison.csv)　·　[开发指南](docs/DEVELOPMENT.md)　·　[选型公式与验证](docs/MODEL.md)
 
 ![FinLab 三维风洞，蓝绿色流线穿过铝制散热片，右侧显示温度和压降](results/fine.png)
+
+## 用公式预选，再用风洞复算
+
+打开 **快速选型**，设定来流速度和压降上限。七种布局会按可行性和最高铝温排序。允许降速时，程序还会按 0.1 m/s 搜索。点击候选即可带入 **浏览器求解**，查看三维流场和散热情况。
+
+| 1.5 m/s · 65 W · 进风 25 °C | 15 Pa 上限 | 30 Pa 上限 |
+|---|---:|---:|
+| 初选布局 | 直板 · 净距 3 mm | 错列 · 净距 3 mm |
+| 0.5 mm 网格独立复算 | 88.20 °C · 12.57 Pa | 85.98 °C · 15.76 Pa |
+
+**模型只做这七种散热片。** 用 21 组标准网格结果拟合热阻和压降，以 14 组未参与拟合的风洞复算检验。在 65 W 下，热点平均绝对误差 **0.37 °C**，压降平均绝对百分比误差 **0.82%**。这些误差以同网格数值模拟为参照。标有 ≈ 的候选接近压力门槛，应优先复算。
+
+[选型窗口](results/selector.png)　·　[公式、系数和反例](docs/MODEL.md)　·　[误差图](docs/figures/surrogate.svg)　·　[14 组复算 CSV](docs/data/surrogate.csv)　·　[ONNX 模型](models/fins.onnx)
 
 ## 浏览器里跑一次新实验
 

@@ -12,3 +12,5 @@ results/blender.log
 .env
 .env.*
 !.env.example
+results/qa/
+results/web-solver.json

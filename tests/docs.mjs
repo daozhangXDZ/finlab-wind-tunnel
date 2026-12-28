@@ -9,7 +9,7 @@ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'finlab-docs-'));
 console.log('Preview directory',tmp);
 const results={cases:24,links:0,files:[],errors:[],sizes:[]};
 const source=f=>fs.readFileSync(f,'utf8');
-for(let file of ['AGENTS.md','README.md','RESULTS.md','docs/DEVELOPMENT.md','docs/NUMERICS.md','docs/WEB.md','docs/paper.md']){
+for(let file of ['AGENTS.md','README.md','RESULTS.md','docs/DEVELOPMENT.md','docs/NUMERICS.md','docs/WEB.md','docs/MODEL.md','docs/paper.md']){
  const md=source(file);
  marked.walkTokens(marked.lexer(md),token=>{
     if(!['image','link'].includes(token.type)||/^https?:/.test(token.href))return;
@@ -25,6 +25,7 @@ const readCSV=f=>source(f).trim().split(/\r?\n/);
 assert.equal(readCSV('docs/data/cases.csv').length,25);
 assert.equal(readCSV('docs/data/profiles.csv').length,1729);
 assert.equal(readCSV('docs/data/duct.csv').length,4);
+assert.equal(readCSV('docs/data/surrogate.csv').length,15);
 assert.equal(source('docs/data/cases.csv').trim(),source('results/comparison.csv').trim());
 const offline=path.join(tmp,'article.html');
 fs.copyFileSync('docs/paper.html',offline);
@@ -39,10 +40,10 @@ try{
  await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(img=>img.decode()))});
  const snap=name=>p.screenshot({path:path.join(tmp,name+'.png')});
  await snap('desktop');
- assert.equal(await p.locator('figure').count(),7);
+ assert.equal(await p.locator('figure').count(),8);
  assert.equal(await p.locator('table').count(),6);
  assert.equal(await p.locator('article .caption').count(),6);
- assert.equal(await p.locator('article .file').count(),3);
+ assert.equal(await p.locator('article .file').count(),4);
  assert.equal(await p.locator('article table').last().locator('tbody tr').count(),24);
  const tableRows=await p.locator('table').last().locator('tbody tr').evaluateAll(rows=>rows.map(r=>[...r.cells].map(c=>c.textContent)));
  for(const line of readCSV('docs/data/cases.csv').slice(1)){
@@ -64,7 +65,7 @@ try{
  await p.locator('#imageView img').evaluate(img=>img.decode());await snap('fields');
  await p.click('#imageView img');assert(await p.locator('#imageView img').evaluate(el=>el.classList.contains('large')));
  await p.keyboard.press('Escape');
- for(let i=0;i<3;i++){
+ for(let i=0;i<4;i++){
    const [dl]=await Promise.all([p.waitForEvent('download'),p.locator('.file').nth(i).click()]);
    const ref='docs/data/'+dl.suggestedFilename().replace('finlab-','');
    assert(fs.readFileSync(await dl.path()).equals(fs.readFileSync(ref)));

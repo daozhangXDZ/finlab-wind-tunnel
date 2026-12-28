@@ -2,6 +2,7 @@
 import {chromium} from 'playwright-core';
 import {createServer} from 'node:http';
 import fs from 'node:fs';
+fs.mkdirSync('results/qa',{recursive:true});
 import path from 'node:path';
 import {once} from 'node:events';
 import assert from 'node:assert/strict';
@@ -35,6 +36,11 @@ try{
   await p.goto(url);
   await wait('body[data-source=metal]');
   assert.equal(await p.locator('#cards button').count(),7);
+  await click('#selectSink');
+  assert.equal(await p.locator('#choices button').count(),7);
+  await click('#verifyPick');
+  assert.equal(await p.inputValue('#layoutPick'),'offset4');
+  await p.keyboard.press('Escape');
   await click('#cards button:nth-child(3)');
   assert.equal(await p.locator('#layoutPick').inputValue(),'plate6');
   await p.selectOption('#mesh','4');
@@ -45,7 +51,7 @@ try{
   assert.equal(await p.locator('#runLabel').innerText(),'浏览器求解');
   await click('#run');await p.selectOption('#layoutPick','offset4');
   await p.fill('#customSpeed','1.7');
-  await p.screenshot({path:'results/web-panel.png'});
+  await p.screenshot({path:'results/qa/web-panel.png'});
   for(const width of [320,390,768,1280,1440]){
     await p.setViewportSize({width,height:850});
     assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth||document.querySelector('dialog').scrollWidth>document.querySelector('dialog').clientWidth));
@@ -55,14 +61,14 @@ try{
   await click('#minimize');
   await click('[data-mode=heat]');await click('#slice');
   await p.waitForTimeout(1000);
-  await p.screenshot({path:'results/web-running.png'});
+  await p.screenshot({path:'results/qa/web-running.png'});
   console.log('Static worker started and minimized');
   await p.waitForFunction(()=>document.querySelector('#runLabel').textContent==='查看结果'||document.querySelector('#solverError'),null,{timeout:180000});
   assert.equal(await p.locator('#solverError').count(),0);
   await click('#run');await wait('body[data-source=browser][data-case="offset4-1.7"]');
   assert.equal(await p.locator('#cards button:not(.empty)').count(),1);
   await p.waitForTimeout(3550);
-  await p.screenshot({path:'results/web-result.png'});
+  await p.screenshot({path:'results/qa/web-result.png'});
   await click('#quality');await wait('#returnRef');assert.match(await p.locator('article').innerText(),/没有同网格/);await click('#close');
   await click('#export');
   const meta=JSON.parse(await save('#fieldMeta'));
@@ -94,7 +100,7 @@ try{
   assert(requests.includes('/web/finlab.wasm'));
   assert.deepEqual(issues,[]);
   console.log(meta);
-  fs.writeFileSync('results/web-ui.json',JSON.stringify({meta,requests,issues},null,2)+'\n');
+  fs.writeFileSync('results/qa/web-ui.json',JSON.stringify({meta,requests,issues},null,2)+'\n');
 }finally{
   await browser.close();server.close();
 }

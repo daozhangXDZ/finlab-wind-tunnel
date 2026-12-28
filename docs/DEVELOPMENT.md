@@ -22,6 +22,7 @@
 |---|---|---|
 | 几何 | [blender/tunnel.py](../blender/tunnel.py)、[sim/core.hpp](../sim/core.hpp) | 前者生成展示模型，后者定义计算掩码 |
 | 浏览器求解 | [Rust](../sim/rust/src/)、[WGSL](../sim/rust/flow.wgsl)、[Worker](../sim/rust/worker.js)、[面板](../src/compute.js) | 求解、GPU 调度和本页结果管理。见 [Web 求解指南](WEB.md) |
+| 快速选型 | [训练和复算](MODEL.md)、[公式](../src/surrogate.js)、[窗口](../src/selector.js) | 标准网格固定分组拟合、限压预选和独立评估 |
 | 模型 | [model.js](../src/model.js) | 特征顺序、目标、版本化样本和可注入的 ONNX 会话 |
 | 原生流动 | [metal.mm](../sim/metal.mm)、[flow.metal](../sim/flow.metal) | 主机调度、恒流控制、GPU 碰撞迁移及采样 |
 | 传热 | [heat.cpp](../sim/heat.cpp)、[main.cpp](../sim/main.cpp)、[export.hpp](../sim/export.hpp) | 求解温升、保存中间量、发布 JSON 与 BIN |
@@ -84,9 +85,10 @@ printf '%s\n' "$work"
 
 参数依次为布局、节距 mm、风速 m/s、每毫米格数和输出前缀。上例代表 3 mm 净距直板，0.5 mm 网格。精细算例改为 `./sim/finlab plate 4 2 4 results/plate4-2x`。每个精细算例的原始场和网页场合计约 722 MB，另需数 GB 运行内存。
 
-- `results/<id>.raw` 保存本地浮点流动数据。仅调整热求解时可用 `REUSE=1` 重跑同一命令。RAW 不校验几何和风速，尺寸相同仍可能对应完全不同的实验。
+- `results/<id>.raw` 保存本地浮点流动数据。工程不附带这一缓存。首次须完整计算出 RAW，之后仅调整热求解时可用 `REUSE=1` 重跑同一命令。RAW 不校验几何和风速，尺寸相同仍可能对应完全不同的实验。
 - `public/data/<id>.bin` 与同名 JSON 先写临时文件，再分别改名。发布时核对识别码、几何、格距、文件长度与测试，成对更新。流动步数可由 `CYCLES` 改写，变更后记录实际时长和采样数。
 - 在项目根目录运行 `sh sim/batch.sh` 会编译并补齐缺少 JSON 的标准场。已有 JSON 会跳过，即使 BIN 缺失也会跳过。需要修复时定位单个算例。
+- `results/logs/` 保存原生计算日志。保留发布场和元数据后，可清理无需继续复用的 RAW、临时测试输出及编译产物。
 - 大型原始场、网页用场和测试截图用途不同。分发浏览器实验时可单独提供静态包。若要通过本地服务更新 Metal 参考库，需携带 `server.mjs`、完整 `public/`、`sim/` 并建立可写的 `results/`。只分发论文时复制单个 HTML 即可。
 
 ## 5　按风险选择检查
@@ -100,7 +102,7 @@ printf '%s\n' "$work"
 | 精细场筛选 | `node tests/fine.mjs` | [fine.json](../results/fine.json) 记录三组精细场和读数，脚本还断言 15、9 Pa 选择。固定使用 4178 |
 | 论文 | `npm run paper` 后 `npm run check:docs` | 生成本地网页与配图，再验证文件、链接、无网络加载、阈值选择、下载和窄屏 |
 
-浏览器测试会覆盖 `results/` 下相应截图和导出，修改实验默认参数或增加精细场后应同步调整测试预期。历史日志只代表对应版本。帧率记录是浏览器动画回调频率，不能等同于求解吞吐。
+浏览器交互回归将截图、导出和报告写入 `results/qa/`。审核后可按需替换 `results/` 中的文档插图和报告。修改实验默认参数或增加精细场后应同步调整测试预期。历史日志只代表对应版本。帧率记录是浏览器动画回调频率，不能等同于求解吞吐。
 
 <a id="paper"></a>
 ## 6　论文构建

@@ -1,3 +1,4 @@
+import {selectSink} from './selector.js';
 import {computePanel,localFields,engine} from './compute.js';
 import {examples} from './model.js';
 import {createElement,Cpu,BookOpen,Download,Wind,Thermometer,Activity,Waves,Gauge,Box,Plus,Minus,Camera,Maximize,Eye,ChevronDown,Mouse,Pause,Play,MoveRight,Layers,ScanLine,ScanSearch,ChartNoAxesColumn,Grid2X2,ChevronRight,Layers3,RotateCcw,SlidersHorizontal,Info,X,Trophy,Waypoints,Blend,Focus} from 'lucide';
@@ -30,6 +31,7 @@ const openCompute=computePanel({dialog,close:()=>$dialog.close(),label,toast,onR
   choose(c.mode+c.pitch,c.speed,c.res===4,true);
   toast(engine(c)+' · '+fmt(c.seconds)+' 秒 · 仅在本页保留');
 }});
+$('selectSink').onclick=()=>selectSink({dialog,layoutName,openCompute,state,limit:$('budget').valueAsNumber||0});
 $('run').onclick=()=>openCompute(current,true);
 const available=c=>!api.included||api.included.includes(c.id);
 function reference(){
@@ -305,7 +307,7 @@ $('export').onclick=()=>{
  }
 };
 function csv(a,s){download(new Blob(['\ufeff',a.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'FinLab-'+current.id+'-'+(current.backend?current.backend+'-':'')+s+'.csv')}
-$('help').onclick=()=>dialog('实验说明','<p><strong>在浏览器中复算</strong><br>初始显示 Metal 参考库。点击顶部「浏览器求解」，选布局和风速后开始。Wasm 结果在本页单独比较。切换布局可继续求解，「返回参考库」切回预计算数据。</p><p><strong>如何找出合适的布局</strong><br>设定风速、热源功率、进风温度和可用压降。奖杯标出相同风速与网格下，未超压且铝材热点温度最低的方案。橙色 ↑ 表示超压。网格误差可能改变次序，接近时应逐个加密复算。</p><p><strong>观察气流</strong><br>拖动旋转，右键平移，滚轮或双指缩放。选择「流道」放大鳍片，视角菜单可进入流道内部。点击金属测温，打开剖面后可取样空气。坐标单位为 mm，原点位于底板上表面中心，风沿 +X，Y 为高度。</p><p><strong>读懂流场</strong><br>流线从计算速度场积分得到，光脉冲为慢放示踪。瞬时模式使用末帧速度。湍流强度为三分量速度波动均方根除以 √3 和来流速度。半透明等值面表示湍流强度达到所选阈值的边界，按 0.5 mm 显示。温度与静压使用时均工况，图例按当前算例缩放。湍流强度、压力及速度超出图例时使用端点色。</p><p><strong>试验段与热源</strong><br>144 × 48 × 28 mm 循环风道，顶部旁通 4 mm。64 × 48 × 4 mm 铝底板，底部中央 24 × 24 mm 均匀加热。来流速度为体积流量除以风道截面积。改变功率和进风温度按定物性线性换算。</p><p class="notice">结果用于方案初筛。没有绑定实际风扇曲线、接触热阻或芯片封装。网格敏感性和采样误差可在「实验读数」右上角查看。</p>');
+$('help').onclick=()=>dialog('实验说明','<p><strong>快速选型</strong><br>用 21 组标准网格结果拟合的公式预选布局。选型窗口可独立调节压降和风速，可选每档 0.1 m/s 的降速搜索。≈ 表示与限值的相对距离不超过留出集最大压降相对误差。选型不会替换三维流场。</p><p><strong>在浏览器中复算</strong><br>初始显示 Metal 参考库。点击顶部「浏览器求解」，选布局和风速后开始。Wasm 结果在本页单独比较。切换布局可继续求解，「返回参考库」切回预计算数据。</p><p><strong>如何找出合适的布局</strong><br>设定风速、热源功率、进风温度和可用压降。奖杯标出相同风速与网格下，未超压且铝材热点温度最低的方案。橙色 ↑ 表示超压。网格误差可能改变次序，接近时应逐个加密复算。</p><p><strong>观察气流</strong><br>拖动旋转，右键平移，滚轮或双指缩放。选择「流道」放大鳍片，视角菜单可进入流道内部。点击金属测温，打开剖面后可取样空气。坐标单位为 mm，原点位于底板上表面中心，风沿 +X，Y 为高度。</p><p><strong>读懂流场</strong><br>流线从计算速度场积分得到，光脉冲为慢放示踪。瞬时模式使用末帧速度。湍流强度为三分量速度波动均方根除以 √3 和来流速度。半透明等值面表示湍流强度达到所选阈值的边界，按 0.5 mm 显示。温度与静压使用时均工况，图例按当前算例缩放。湍流强度、压力及速度超出图例时使用端点色。</p><p><strong>试验段与热源</strong><br>144 × 48 × 28 mm 循环风道，顶部旁通 4 mm。64 × 48 × 4 mm 铝底板，底部中央 24 × 24 mm 均匀加热。来流速度为体积流量除以风道截面积。改变功率和进风温度按定物性线性换算。</p><p class="notice">结果用于方案初筛。没有绑定实际风扇曲线、接触热阻或芯片封装。网格敏感性和采样误差可在「实验读数」右上角查看。</p>');
 async function quality(){
  if(!current.backend)await getCases();
  const c=current,coarse=api.map[std()],fine=api.map[std()+'x'];

@@ -18,7 +18,7 @@ export function examples(cases){
   }))};
 }
 
-// Inject an ONNX Runtime Web session and Tensor constructor only when a model exists.
+// Inject an ONNX Runtime Web session and Tensor constructor to run an external graph.
 export async function predict(session,Tensor,c){
   const x=features(c);
   const feeds={features:new Tensor('float32',x,[1,x.length])};

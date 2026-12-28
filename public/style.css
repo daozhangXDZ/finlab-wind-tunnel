@@ -190,3 +190,42 @@ body[data-source=browser] #quality{color:var(--hi)}
 #cards button.empty:hover{border-color:var(--hi);background:#14242e}
 #cards button.empty span:nth-child(2){color:var(--hi);font-size:14px}
 #savedFields button{white-space:normal;text-align:left}
+
+/* Heat sink screening */
+#screening{font-variant-numeric:tabular-nums}
+.screenInputs{display:grid;grid-template-columns:1fr 132px;gap:28px;margin:14px 0 10px}
+.screenInputs label{flex-direction:column;align-items:stretch;gap:5px;font-size:13px}
+#speedVal{float:right;color:var(--hi)}
+#pickSpeed{margin:auto 0}
+#pickLimit{min-width:0;padding:5px 9px;border-radius:6px;background:var(--well);border:1px solid #344658}
+.adjust{font-size:13px;cursor:pointer}
+.adjust input{margin:0;accent-color:var(--hi)}
+#suggest{display:flex;align-items:center;gap:22px;background:linear-gradient(105deg,#12393f,#11252e);border:1px solid #225255;border-radius:10px;margin:14px 0 8px;padding:13px 16px;color:#bcd9df}
+#suggest small,#suggest strong,#suggest b{display:block;line-height:1.5}
+#suggest b,#suggest strong{font-size:18px}
+#suggest b{color:var(--hi)}
+#suggest button{margin:0 0 0 auto}
+.pickRow{display:grid;width:100%;grid-template-columns:1.5fr .55fr 1fr 1.25fr 10px;gap:6px;text-align:right;padding:5px 8px;font-size:13px;border-bottom:1px solid var(--border);border-radius:0}
+.pickRow span:first-child{text-align:left}
+.pickRow span:last-child{color:var(--muted)}
+.pickHead,.pickNote,.modelLinks{font-size:12px;color:var(--muted);line-height:1.7}
+.pickNote{margin:12px 0 6px}
+.modelLinks{display:flex;gap:16px}
+.bestPick{color:var(--hi);background:#173039}
+.overPick span:nth-child(4){color:#f6b980}
+@media(max-width:700px){#selectSink svg{display:none}.screenInputs{gap:16px;grid-template-columns:1fr 100px}}
+@media(max-width:490px){
+  #suggest{gap:8px;padding:10px}
+  #suggest strong,#suggest b{font-size:14px}
+  #suggest button{font-size:12px;padding:8px}
+  .pickRow{font-size:12px;padding:6px 0;gap:3px;grid-template-columns:1.25fr .45fr 1fr 1.35fr 7px}
+  .screenInputs label,.adjust{font-size:12px}
+}
+@media(max-width:385px){
+  #selectSink span{display:none}#selectSink svg{display:block}#selectSink{padding:8px}
+  #suggest{flex-wrap:wrap;justify-content:space-between}
+  #suggest button{width:100%}
+  .pickRow{font-size:11px;grid-template-columns:1.15fr .35fr 1fr 1.4fr}
+  .pickRow span:last-child{display:none}
+}
+#risk:not(:empty){font-size:12px;color:#ffd5ac;padding:5px 9px;border-left:2px solid #ecae70;background:#342920}

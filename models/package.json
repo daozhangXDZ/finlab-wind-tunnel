@@ -1,5 +1,5 @@
 {
-  "name": "finlab-onnx-adapter-check",
+  "name": "finlab-fins",
   "private": true,
   "type": "module",
   "scripts": { "test": "node smoke.mjs" },

@@ -1,6 +1,7 @@
 import {chromium} from 'playwright-core';
 import {strict as assert} from 'node:assert';
 import fs from 'node:fs';
+fs.mkdirSync('results/qa',{recursive:true});
 const url=process.env.URL||'http://127.0.0.1:4178/';
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--ignore-gpu-blocklist']});
 const report={date:new Date().toISOString(),chrome:browser.version(),issues:[],loads:[],checks:[]};
@@ -9,14 +10,14 @@ try{
  p.on('console',msg=>{if(msg.type()==='error'||msg.type()==='warning')report.issues.push(msg.text().slice(0,300))});
  p.on('pageerror',e=>report.issues.push(e.message));
  p.setDefaultTimeout(10000);
- const shot=async tag=>{await p.waitForTimeout(820);await p.mouse.move(0,0);await p.screenshot({path:'results/'+tag+'.png'})};
+ const shot=async tag=>{await p.waitForTimeout(820);await p.mouse.move(0,0);await p.screenshot({path:'results/qa/'+tag+'.png'})};
  const click=sel=>p.locator(sel).click(),txt=sel=>p.locator(sel).innerText();
  async function waitKey(key){await p.waitForSelector('body[data-case="'+key+'"]');await p.waitForSelector('#loading',{state:'hidden'});report.loads.push(key)}
  const mark=s=>{console.log(s);report.checks.push(s)};
  async function range(id,value){await p.locator(id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},value)}
  async function save(selector,name){
     const event=p.waitForEvent('download');await click(selector);
-    const dl=await event;await dl.saveAs('results/'+name);return fs.readFileSync('results/'+name)
+    const dl=await event;await dl.saveAs('results/qa/'+name);return fs.readFileSync('results/qa/'+name)
  }
  await p.goto(url);await waitKey('plate4-2');report.backend=await txt('#gpu');await shot('overview');
  const frames=await p.evaluate(async()=>{
@@ -77,5 +78,5 @@ try{
  mark('responsive widths');
  assert.deepEqual(report.issues,[]);
 }finally{
- fs.writeFileSync('results/browser.json',JSON.stringify(report,null,2));await browser.close()
+ fs.writeFileSync('results/qa/browser.json',JSON.stringify(report,null,2));await browser.close()
 }

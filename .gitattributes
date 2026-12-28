@@ -5,3 +5,5 @@ public/data/plate4-2.bin -filter -diff -merge -text
 *.wasm binary
 *.blend binary
 *.zip binary
+
+*.onnx binary

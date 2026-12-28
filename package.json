@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.mjs",
     "build": "node build.mjs",
-    "test": "node tests/model.mjs && node tests/verify.mjs",
+    "test": "node tests/model.mjs && node models/evaluate.mjs --check && node tests/verify.mjs",
     "paper": "node docs/tools/build.mjs",
     "check:docs": "node tests/docs.mjs",
     "build:sim": "node sim/rust/build.mjs",
@@ -15,7 +15,11 @@
     "test:solver": "node tests/solver.mjs",
     "test:web": "node tests/web.mjs",
     "report:web": "node docs/tools/web-check.mjs",
-    "test:wasm": "node tests/wasm.mjs"
+    "test:wasm": "node tests/wasm.mjs",
+    "train": "node models/fit.mjs",
+    "evaluate": "node models/evaluate.mjs",
+    "collect": "node models/collect.mjs",
+    "test:selector": "node tests/selector.mjs"
   },
   "dependencies": {
     "lucide": "^0.468.0",
